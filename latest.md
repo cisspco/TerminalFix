@@ -1,8 +1,8 @@
-# TerminalFix Snapshot — 2026-11-30 UTC
+# TerminalFix Snapshot — 2026-12-01 UTC
 
 ## 수집 상태
 - 페치 성공: [TerminalFix campaign deploys a reverse tunnel through multistage intrusion](https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion/) (재확인, 변동 없음)
-- 페치 차단(DNS 미해결 — 세션 네트워크 정책상 미허용): www.csoonline.com, www.scworld.com
+- 페치 차단(DNS 미해결 — 세션 네트워크 정책상 미허용): www.sophos.com, www.csoonline.com, www.scworld.com
 - seed: 0 (전량 이전 실행에서 검증 완료) / 신규 검증: 0 / 미검증: 0
 
 ## 캠페인 개요
@@ -48,10 +48,10 @@
 - 신규 해시: 없음
 - 승격(seed→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음. Microsoft 원본 블로그 재확인 성공 — 공격 체인·도메인 4개(공격자 3 + 손상 1)·해시 11개 모두 동일하게 재확인됨. www.csoonline.com, www.scworld.com 2곳에 대한 직접 페치를 시도했으나 DNS 미해결(세션 네트워크 정책상 미허용 도메인)로 차단되어 내용 확인 불가(두 도메인 모두 2026-11-07 실행에서도 동일하게 차단된 바 있음).
+- 신규 보고서: 없음. Microsoft 원본 블로그 재확인 성공 — 공격 체인·도메인 4개(공격자 3 + 손상 1)·해시 11개 모두 동일하게 재확인됨. STAC4924/Lorem Ipsum Loader/GOLD VICTOR 귀속을 확인하려 www.sophos.com을 재시도했으나 DNS 미해결로 차단되었고(4번째 이상 재시도), www.csoonline.com과 www.scworld.com도 다시 DNS 미해결로 차단됨(두 도메인 모두 2026-11-07, 2026-11-30 실행에서도 동일하게 차단된 바 있음).
 
 ## 인접 캠페인 (참고)
-- Sophos "TerminalFix and Lorem Ipsum Loader enable covert tunneling" (STAC4924 → Lorem Ipsum Loader → GOLD VICTOR 귀속 주장) — 이번 실행에서도 직접 페치 시도하지 않음(검색 스니펫에만 재등장); 검증되지 않은 상태로 유지.
+- Sophos "TerminalFix and Lorem Ipsum Loader enable covert tunneling" (STAC4924 → Lorem Ipsum Loader → GOLD VICTOR 귀속 주장) — 이번 실행에서 직접 페치를 시도했으나 DNS 미해결로 차단됨; 검증되지 않은 상태로 유지.
 - SOC Prime "TerminalFix Campaign Enables Network Pivoting Through Compromised Hosts" — Vice Spider(Rhysida 이명) 귀속 및 독일 매체/BSI 보도 연계 주장 반복 노출; 직접 미페치, 미검증 유지.
 - Dark Reading — TerminalFix 명명에 대한 회의론 제기(복수 2차 보도에서 언급); darkreading.com은 표준 차단 목록에 포함되어 직접 확인 불가.
 - Malwarebytes "TerminalFix looks like ClickFix, but delivers a very different payload" — 2차 보도, 직접 확인 불가.
@@ -70,5 +70,6 @@ offlineupdater.com
 
 ## 출처
 - [TerminalFix campaign deploys a reverse tunnel through multistage intrusion](https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion/) — 2026-08-28 — fetched (재확인, 변동 없음)
+- www.sophos.com/en-us/blog/terminalfix-and-lorem-ipsum-loader-enable-covert-tunneling — 날짜 미확인 — blocked (DNS)
 - www.csoonline.com/article/4216927/fake-cloudflare-captcha-tricks-victims-into-opening-a-tunnel-for-attackers.html — 날짜 미확인 — blocked (DNS)
 - www.scworld.com/brief/bogus-cloudflare-turnstile-leveraged-in-new-clickfix-style-intrusion — 날짜 미확인 — blocked (DNS)
