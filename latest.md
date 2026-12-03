@@ -1,8 +1,8 @@
-# TerminalFix Snapshot — 2026-12-02 UTC
+# TerminalFix Snapshot — 2026-12-03 UTC
 
 ## 수집 상태
 - 페치 성공: [TerminalFix campaign deploys a reverse tunnel through multistage intrusion](https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion/) (재확인, 변동 없음)
-- 페치 차단(DNS 미해결 — 세션 네트워크 정책상 미허용): www.sophos.com, www.csoonline.com, www.scworld.com, cirt.gov.bd, anavem.com, dailysecurityreview.com
+- 페치 차단(DNS 미해결 — 세션 네트워크 정책상 미허용): www.sophos.com, www.csoonline.com, www.scworld.com, www.malwarebytes.com, rhisac.org, www.hivepro.com, socprime.com
 - seed: 0 (전량 이전 실행에서 검증 완료) / 신규 검증: 0 / 미검증: 0
 
 ## 캠페인 개요
@@ -48,16 +48,17 @@
 - 신규 해시: 없음
 - 승격(seed→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음. Microsoft 원본 블로그 재확인 성공 — 공격 체인·도메인 4개(공격자 3 + 손상 1)·해시 11개 모두 동일하게 재확인됨. STAC4924/Lorem Ipsum Loader/GOLD VICTOR 귀속을 확인하려 www.sophos.com을 재시도했으나 DNS 미해결로 차단되었고(연속 재시도), www.csoonline.com·www.scworld.com도 다시 DNS 미해결로 차단됨. 이번 실행에서 처음 시도한 cirt.gov.bd, anavem.com, dailysecurityreview.com 역시 모두 DNS 미해결로 차단됨.
+- 신규 보고서: 없음. Microsoft 원본 블로그 재확인 성공 — 공격 체인·도메인 4개(공격자 3 + 손상 1)·해시 11개 모두 동일하게 재확인됨. STAC4924/Lorem Ipsum Loader/GOLD VICTOR 귀속을 재확인하려 www.sophos.com을 재시도했으나 DNS 미해결로 차단되었고, www.csoonline.com·www.scworld.com·www.malwarebytes.com·rhisac.org·www.hivepro.com·socprime.com 역시 모두 DNS 미해결로 차단됨.
 
 ## 인접 캠페인 (참고)
 - Sophos "TerminalFix and Lorem Ipsum Loader enable covert tunneling" (STAC4924 → Lorem Ipsum Loader → GOLD VICTOR 귀속 주장) — 이번 실행에서도 직접 페치를 시도했으나 DNS 미해결로 차단됨; 검증되지 않은 상태로 유지.
 - SOC Prime "TerminalFix Campaign Enables Network Pivoting Through Compromised Hosts" — Vice Spider(Rhysida 이명) 귀속 및 독일 매체/BSI 보도 연계 주장 반복 노출; 직접 미페치, 미검증 유지.
-- Dark Reading — TerminalFix 명명에 대한 회의론 제기(복수 2차 보도에서 언급); darkreading.com은 표준 차단 목록에 포함되어 직접 확인 불가.
-- Malwarebytes "TerminalFix looks like ClickFix, but delivers a very different payload" — 2차 보도, 직접 확인 불가.
-- RH-ISAC "TerminalFix Campaign Targets Multiple Critical Sectors with ClickFix Variant" — 섹터 타기팅 주장, 직접 확인 불가.
-- CIRT Bangladesh 자문 페이지("terminalfix-campaign") — 검색 결과에 재노출, 직접 페치는 DNS 차단.
+- Dark Reading — TerminalFix 명명에 대한 회의론 제기(Proofpoint 연구원 Tommy Madjar가 터미널 활용은 2024년 초기 ClickFix 활동부터 있었다고 주장, 복수 2차 보도에서 언급); darkreading.com은 표준 차단 목록에 포함되어 직접 확인 불가.
+- Malwarebytes "TerminalFix looks like ClickFix, but delivers a very different payload" — 2차 보도, 직접 확인 불가(DNS 차단).
+- RH-ISAC "TerminalFix Campaign Targets Multiple Critical Sectors with ClickFix Variant" — 섹터 타기팅 주장, 직접 확인 불가(DNS 차단).
+- HivePro "TerminalFix: Fake Cloudflare Checks Open a Reverse Tunnel" — 2차 보도, 직접 확인 불가(DNS 차단).
 - 2025-11 스테가노그래피 ClickFix 웨이브(Malwarebytes/The Register/Huntress/Mishcon, 가짜 Windows Update 화면 → LummaC2/Rhadamanthys) — 다른 유인(Windows Update가 아닌 Cloudflare Turnstile)·다른 페이로드로 TerminalFix와 무관.
+- Menlo Security "The Evolution of ClickFix: From Cleartext to Server Side Polymorphism" — 별도 Cloudflare Turnstile 클론 캠페인(서버사이드 XOR/Base64 다형성, 2026-03 활동 시작), TerminalFix와 무관한 별개 캠페인.
 - DOUBLECUP(브라우저 캐시 PNG 선적재, CountLoader/DeviceManager RAT), Windows-Terminal 남용형 Lumma Stealer 캠페인, STAC4924/Lorem Ipsum Loader/GOLD VICTOR 귀속 주장, Berlin/BSI/Rhysida 2차 랜섬웨어 피해 주장 — 모두 기존 실행에서 기록된 인접/미검증 항목으로 변동 없음.
 
 ## 차단 운영 포맷 (복붙용)
@@ -74,6 +75,7 @@ offlineupdater.com
 - www.sophos.com/en-us/blog/terminalfix-and-lorem-ipsum-loader-enable-covert-tunneling — 날짜 미확인 — blocked (DNS)
 - www.csoonline.com/article/4216927/fake-cloudflare-captcha-tricks-victims-into-opening-a-tunnel-for-attackers.html — 날짜 미확인 — blocked (DNS)
 - www.scworld.com/brief/bogus-cloudflare-turnstile-leveraged-in-new-clickfix-style-intrusion — 날짜 미확인 — blocked (DNS)
-- cirt.gov.bd/advisories/terminalfix-campaign — 날짜 미확인 — blocked (DNS)
-- anavem.com/news/terminalfix-clickfix-fake-cloudflare-captcha-reverse-tunnel-backdoor — 날짜 미확인 — blocked (DNS)
-- dailysecurityreview.com/?p=43360 — 날짜 미확인 — blocked (DNS)
+- www.malwarebytes.com/blog/news/2026/09/terminalfix-looks-like-clickfix-but-delivers-a-very-different-payload — 2026-09 — blocked (DNS)
+- rhisac.org/?p=18182 — 날짜 미확인 — blocked (DNS)
+- www.hivepro.com/threat-advisory/terminalfix-fake-cloudflare-checks-open-a-reverse-tunnel — 날짜 미확인 — blocked (DNS)
+- socprime.com/active-threats/terminalfix-campaign-enables-network-pivoting-through-compromised-hosts/ — 날짜 미확인 — blocked (DNS)
