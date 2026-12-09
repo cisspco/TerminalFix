@@ -1,8 +1,8 @@
-# TerminalFix Snapshot — 2026-12-08 UTC
+# TerminalFix Snapshot — 2026-12-09 UTC
 
 ## 수집 상태
 - 페치 성공: [TerminalFix campaign](https://microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion) (재확인, 변동 없음)
-- 페치 차단(DNS 미해결 — 세션 네트워크 정책상 미허용): www.sophos.com, www.malwarebytes.com, socprime.com, www.hivepro.com, dailysecurityreview.com, rhisac.org
+- 페치 차단(DNS 미해결 — 세션 네트워크 정책상 미허용): www.sophos.com, www.malwarebytes.com, www.hivepro.com, socprime.com, cirt.gov.bd
 - seed: 0 (전량 이전 실행에서 검증 완료) / 신규 검증: 0 / 미검증: 0
 
 ## 캠페인 개요
@@ -41,19 +41,19 @@
 - ededeacf30e493dd632d477fe770ba419aa2848f685ea049381a0a8d2cc3e84d — 악성 dui70.dll — verified
 
 ## 호스트 IOC · 행위
-전날 대비 신규 항목 없음. 상세는 `host-iocs.md` 참조 — ProgramData 16진수 스테이징 폴더, `1.bat`, `LockScreenContentServer.exe`/`dui70.dll` 사이드로딩, HKCU Run 키 및 예약 작업(`LockScreenContentServer_MuODG5yBM`), `client.py` 역방향 터널(`CERT_NONE`, `/tunnel` 경로) 모두 이번 실행에서 재확인됨.
+전날 대비 신규 항목 없음. 상세는 `host-iocs.md` 참조 — ProgramData 16진수 스테이징 폴더, `1.bat`, `LockScreenContentServer.exe`/`dui70.dll` 사이드로딩, HKCU Run 키 및 예약 작업(`LockScreenContentServer_MuODG5yBM`), `client.py` 역방향 터널(`CERT_NONE`, `/tunnel` 경로), 영어/스페인어/독일어 다국어 정찰 스크립트 모두 이번 실행에서 재확인됨.
 
 ## 이번 실행 변경사항
 - 신규 인프라: 없음
 - 신규 해시: 없음
 - 승격(seed→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음. Microsoft 원본 블로그 재확인 성공 — 공격 체인·도메인 4개(공격자 3 + 손상 1)·해시 11개 모두 동일하게 재확인됨. 발행일 2026-08-28 그대로, 업데이트 표시 없음. www.sophos.com, www.malwarebytes.com, socprime.com, www.hivepro.com, dailysecurityreview.com, rhisac.org 6개 URL은 모두 DNS 미해결로 차단됨.
+- 신규 보고서: 없음. Microsoft 원본 블로그 재확인 성공 — 공격 체인·도메인 4개(공격자 3 + 손상 1)·해시 11개 모두 동일하게 재확인됨. 발행일 2026-08-28 그대로, 업데이트 표시 없음. www.sophos.com, www.malwarebytes.com, www.hivepro.com, socprime.com, cirt.gov.bd 5개 URL은 모두 DNS 미해결로 차단됨.
 
 ## 인접 캠페인 (참고)
-- WebSearch 스니펫에서만 확인(직접 페치 실패, 미검증): Sophos "TerminalFix and Lorem Ipsum Loader enable covert tunneling" — covert tunneling을 "Lorem Ipsum Loader"와 연계 설명; SOC Prime — Vice Spider 귀속 주장(독일 매체/BSI 권고 인용); Dark Reading/Proofpoint(Tommy Madjar) — "TerminalFix"라는 명명 자체에 회의적 견해, Terminal 창 남용은 2024년 초기 ClickFix부터 있었다는 주장; Malwarebytes — 동일 공격 체인 재서술, 신규 IOC 없음. 모두 이전 실행에서도 기록된 2차 보도로 변동 없음.
-- SecurityWeek/CSOonline/Malwarebytes(2026-07) — 가짜 Google/Cloudflare 검증 페이지가 Cloudflare R2 버킷에서 PowerShell을 호스팅하는 별개의 광역 ClickFix 웨이브, 여러 멀웨어 패밀리 배포. TerminalFix와 무관한 별개 캠페인.
-- 2025-11 스테가노그래피 ClickFix 웨이브(Huntress/Malwarebytes/The Register/Mishcon, 가짜 Windows Update 화면 → LummaC2/Rhadamanthys, .NET Stego Loader), Acronis FileFix(JPG 스테가노그래피) — 다른 유인·페이로드로 TerminalFix와 무관.
+- WebSearch 스니펫에서만 확인(직접 페치 실패, 미검증): Sophos "TerminalFix and Lorem Ipsum Loader enable covert tunneling" — STAC4924/GOLD VICTOR 귀속 주장; SOC Prime — Vice Spider 귀속 주장(독일 매체/BSI 권고 인용); Dark Reading — Proofpoint 연구원 Tommy Madjar가 "TerminalFix"라는 명명에 회의적 견해 제시(Terminal 창 남용은 2024년 초기 ClickFix부터 있었다는 주장); Malwarebytes — 동일 공격 체인 재서술, 신규 IOC 없음. 모두 이전 실행에서도 기록된 2차 보도로 변동 없음.
+- 광역 ClickFix/가짜 Cloudflare Turnstile 웨이브(SecurityWeek, CSOonline, Malwarebytes, Menlo Security 등) — Cloudflare R2 버킷 등을 이용한 별개의 광역 캠페인. TerminalFix와 무관.
+- 2025-11 스테가노그래피 ClickFix 웨이브(Huntress/Malwarebytes/The Register/Mishcon, 가짜 Windows Update 화면 → LummaC2/Rhadamanthys, .NET Stego Loader) — 다른 유인·페이로드로 TerminalFix와 무관.
 
 ## 차단 운영 포맷 (복붙용)
 
@@ -65,10 +65,8 @@ offlineupdater.com
 ```
 
 ## 출처
-- [TerminalFix campaign deploys a reverse tunnel through multistage intrusion](https://microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion) — 2026-08-28 — fetched (재확인, 변동 없음)
-- www.sophos.com/en-us/blog/terminalfix-and-lorem-ipsum-loader-enable-covert-tunneling — 날짜 미확인 — blocked (DNS)
-- www.malwarebytes.com/blog/news/2026/09/terminalfix-looks-like-clickfix-but-delivers-a-very-different-payload — 2026-09 (검색 스니펫 기준) — blocked (DNS)
-- socprime.com/active-threats/terminalfix-campaign-builds-reverse-tunnels-for-persistent-access/ — 날짜 미확인 — blocked (DNS)
-- www.hivepro.com/threat-advisory/terminalfix-fake-cloudflare-checks-open-a-reverse-tunnel — 날짜 미확인 — blocked (DNS)
-- dailysecurityreview.com/?p=43360 — 날짜 미확인 — blocked (DNS)
-- rhisac.org/?p=18182 — 날짜 미확인 — blocked (DNS)
+- [TerminalFix campaign deploys a reverse tunnel through multistage intrusion](https://microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion) — 2026-08-28 — fetched
+- [TerminalFix and Lorem Ipsum Loader enable covert tunneling](https://www.sophos.com/en-us/blog/terminalfix-and-lorem-ipsum-loader-enable-covert-tunneling) — 2026 — blocked
+- [TerminalFix looks like ClickFix, but delivers a very different payload](https://www.malwarebytes.com/blog/news/2026/09/terminalfix-looks-like-clickfix-but-delivers-a-very-different-payload) — 2026-09 — blocked
+- [TerminalFix: Fake Cloudflare Checks Open a Reverse Tunnel](https://www.hivepro.com/threat-advisory/terminalfix-fake-cloudflare-checks-open-a-reverse-tunnel) — 2026 — blocked
+- [TerminalFix campaign builds reverse tunnels for persistent access](https://socprime.com/active-threats/terminalfix-campaign-builds-reverse-tunnels-for-persistent-access/) — 2026 — blocked
