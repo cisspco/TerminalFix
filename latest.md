@@ -1,8 +1,8 @@
-# TerminalFix Snapshot — 2026-12-09 UTC
+# TerminalFix Snapshot — 2026-12-10 UTC
 
 ## 수집 상태
 - 페치 성공: [TerminalFix campaign](https://microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion) (재확인, 변동 없음)
-- 페치 차단(DNS 미해결 — 세션 네트워크 정책상 미허용): www.sophos.com, www.malwarebytes.com, www.hivepro.com, socprime.com, cirt.gov.bd
+- 페치 차단(DNS 미해결 — 세션 네트워크 정책상 미허용): gbhackers.com, anavem.com, dailysecurityreview.com, www.sophos.com, cert.gov.az
 - seed: 0 (전량 이전 실행에서 검증 완료) / 신규 검증: 0 / 미검증: 0
 
 ## 캠페인 개요
@@ -48,9 +48,10 @@
 - 신규 해시: 없음
 - 승격(seed→검증): 없음
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음. Microsoft 원본 블로그 재확인 성공 — 공격 체인·도메인 4개(공격자 3 + 손상 1)·해시 11개 모두 동일하게 재확인됨. 발행일 2026-08-28 그대로, 업데이트 표시 없음. www.sophos.com, www.malwarebytes.com, www.hivepro.com, socprime.com, cirt.gov.bd 5개 URL은 모두 DNS 미해결로 차단됨.
+- 신규 보고서: 없음. Microsoft 원본 블로그 재확인 성공 — 공격 체인·도메인 4개(공격자 3 + 손상 1)·해시 11개 모두 동일하게 재확인됨. 발행일 2026-08-28 그대로, 업데이트 표시 없음. gbhackers.com, anavem.com, dailysecurityreview.com, www.sophos.com, cert.gov.az 5개 URL은 모두 DNS 미해결로 차단됨. 🔥 GBHackers의 2026-12-06자 가짜 Cloudflare CAPTCHA 관련 기사(`fake-cloudflare-captcha-2`)가 검색 결과에 새로 노출되었으나 직접 페치가 차단되어 TerminalFix와의 연관성(동일 캠페인인지 별개의 일반 ClickFix 변종인지)을 확인하지 못함 — ⚠️ (미검증), IOC로 반영하지 않음.
 
 ## 인접 캠페인 (참고)
+- ⚠️ (미검증) GBHackers, "fake-cloudflare-captcha-2" (2026-12-06) — 가짜 Cloudflare CAPTCHA 기반 ClickFix 기사가 신규로 검색에 노출됨. 직접 페치 차단으로 TerminalFix 특유의 지표(`gitnow[.]dev`, `LockScreenContentServer.exe`/`dui70.dll`, PNG RGBA 스테가노그래피)와의 연관 여부를 확인할 수 없어 인접/미확인 캠페인으로만 기록.
 - WebSearch 스니펫에서만 확인(직접 페치 실패, 미검증): Sophos "TerminalFix and Lorem Ipsum Loader enable covert tunneling" — STAC4924/GOLD VICTOR 귀속 주장; SOC Prime — Vice Spider 귀속 주장(독일 매체/BSI 권고 인용); Dark Reading — Proofpoint 연구원 Tommy Madjar가 "TerminalFix"라는 명명에 회의적 견해 제시(Terminal 창 남용은 2024년 초기 ClickFix부터 있었다는 주장); Malwarebytes — 동일 공격 체인 재서술, 신규 IOC 없음. 모두 이전 실행에서도 기록된 2차 보도로 변동 없음.
 - 광역 ClickFix/가짜 Cloudflare Turnstile 웨이브(SecurityWeek, CSOonline, Malwarebytes, Menlo Security 등) — Cloudflare R2 버킷 등을 이용한 별개의 광역 캠페인. TerminalFix와 무관.
 - 2025-11 스테가노그래피 ClickFix 웨이브(Huntress/Malwarebytes/The Register/Mishcon, 가짜 Windows Update 화면 → LummaC2/Rhadamanthys, .NET Stego Loader) — 다른 유인·페이로드로 TerminalFix와 무관.
@@ -66,7 +67,8 @@ offlineupdater.com
 
 ## 출처
 - [TerminalFix campaign deploys a reverse tunnel through multistage intrusion](https://microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion) — 2026-08-28 — fetched
+- [fake-cloudflare-captcha-2](https://gbhackers.com/fake-cloudflare-captcha-2/) — 2026-12-06 — blocked
 - [TerminalFix and Lorem Ipsum Loader enable covert tunneling](https://www.sophos.com/en-us/blog/terminalfix-and-lorem-ipsum-loader-enable-covert-tunneling) — 2026 — blocked
-- [TerminalFix looks like ClickFix, but delivers a very different payload](https://www.malwarebytes.com/blog/news/2026/09/terminalfix-looks-like-clickfix-but-delivers-a-very-different-payload) — 2026-09 — blocked
-- [TerminalFix: Fake Cloudflare Checks Open a Reverse Tunnel](https://www.hivepro.com/threat-advisory/terminalfix-fake-cloudflare-checks-open-a-reverse-tunnel) — 2026 — blocked
-- [TerminalFix campaign builds reverse tunnels for persistent access](https://socprime.com/active-threats/terminalfix-campaign-builds-reverse-tunnels-for-persistent-access/) — 2026 — blocked
+- [TerminalFix ClickFix fake Cloudflare CAPTCHA reverse tunnel backdoor](https://anavem.com/news/terminalfix-clickfix-fake-cloudflare-captcha-reverse-tunnel-backdoor) — 2026 — blocked
+- [TerminalFix Campaign Uses Reverse Tunnels in ClickFix-Style Attacks](https://dailysecurityreview.com/?p=43360) — 2026 — blocked
+- [A new fake CAPTCHA based attack campaign has been identified against Windows users](https://cert.gov.az/en/news/a-new-fake-captcha-based-attack-campaign-has-been-identified-against-windows-users-9185) — 2026 — blocked
