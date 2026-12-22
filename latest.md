@@ -1,12 +1,12 @@
-# TerminalFix Snapshot — 2026-12-21 UTC
+# TerminalFix Snapshot — 2026-12-22 UTC
 
 ## 수집 상태
-- 페치 성공: [TerminalFix campaign deploys a reverse tunnel through multistage intrusion](https://microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion) (재확인, 변동 없음)
-- 페치 차단: www.sophos.com, www.malwarebytes.com, www.hivepro.com (전부 DNS 미해결)
+- 페치 성공: [TerminalFix campaign deploys a reverse tunnel through multistage intrusion](https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion/) (재확인, 변동 없음)
+- 페치 차단: www.malwarebytes.com, www.huntress.com (전부 DNS 미해결)
 - seed: 0 (전량 이전 실행에서 검증 완료) / 신규 검증: 0 / 미검증: 0
 
 ## 캠페인 개요
-변동 없음. 가짜 Cloudflare Turnstile CAPTCHA가 클립보드에 PowerShell 명령을 심고, 이를 Windows Terminal/PowerShell에 붙여넣도록 유도하는 ClickFix 계열 캠페인. ZIP 다운로드 → DLL 사이드로딩(`LockScreenContentServer.exe` + `dui70.dll`) → PNG 스테가노그래피 2차 페이로드 → 지속성(Run 키 + 예약 작업) → 내부 정찰 → 비동기 명령 루프 → `gitnow[.]dev`로의 TLS/WebSocket 역방향 터널로 이어짐. 이번 실행에서 Microsoft 원본 블로그를 재확인했고, 발행일 2026-08-28 그대로이며 정정/업데이트 공지는 없다. 공격 체인·3개 공격자 인프라 도메인·1개 손상된 사이트·11개 해시 모두 변동 없이 재확인됨. 권한 상승·보안 통제 변조·탈취·랜섬웨어 배포는 계속 미관찰로 명시됨("Potential initial access led to ransomware attempt" 등은 탐지 규칙 이름일 뿐, 확인된 활동이 아님). `gitnow[.]dev` 싱크홀/테이크다운 관련 언급도 없음. WebSearch 5개 쿼리를 수행했으나 2026년 12월 기준 신규 TerminalFix 전용 보도는 발견되지 않았다.
+변동 없음. 가짜 Cloudflare Turnstile CAPTCHA가 클립보드에 PowerShell 명령을 심고, 이를 Windows Terminal/PowerShell에 붙여넣도록 유도하는 ClickFix 계열 캠페인. ZIP 다운로드 → DLL 사이드로딩(`LockScreenContentServer.exe` + `dui70.dll`) → PNG 스테가노그래피 2차 페이로드 → 지속성(Run 키 + 예약 작업) → 내부 정찰 → 비동기 명령 루프 → `gitnow[.]dev`로의 TLS/WebSocket 역방향 터널로 이어짐. 이번 실행에서 Microsoft 원본 블로그를 재확인했고, 발행일 2026-08-28 그대로이며 정정/업데이트 공지는 없다. 공격 체인·3개 공격자 인프라 도메인·1개 손상된 사이트·11개 해시 모두 변동 없이 재확인됨. 권한 상승·보안 통제 변조·탈취·랜섬웨어 배포는 계속 미관찰로 명시됨. `gitnow[.]dev` 싱크홀/테이크다운 관련 언급도 없음. WebSearch 5개 쿼리를 수행했으나 2026년 12월 기준 신규 TerminalFix 전용 보도는 발견되지 않았다.
 
 ## 공격 체인
 1. 가짜 CAPTCHA 유도 — 손상된 정상 사이트(`linked-log[.]com`)에 가짜 Cloudflare Turnstile 화면이 뜨고, 체크박스 클릭 시 악성 PowerShell 명령이 클립보드에 복사됨 (T1204.004)
@@ -41,20 +41,20 @@
 - ededeacf30e493dd632d477fe770ba419aa2848f685ea049381a0a8d2cc3e84d — 악성 dui70.dll — verified
 
 ## 호스트 IOC · 행위
-전날 대비 신규 항목 없음. 상세는 `host-iocs.md` 참조 — ProgramData 16진수 스테이징 폴더, `1.bat`, `LockScreenContentServer.exe`/`dui70.dll` 사이드로딩, HKCU Run 키 및 예약 작업(`LockScreenContentServer_MuODG5yBM`), 숨김+시스템 속성, `client.py` 역방향 터널(`/tunnel`, 인증서 검증 비활성화, UA 로테이션, 스트림 다중화, 원격 종료), 영어/스페인어/독일어 다국어 정찰 스크립트 모두 이번 실행에서 재확인됨.
+전날 대비 신규 항목 없음. 상세는 `host-iocs.md` 참조 — ProgramData 16진수 스테이징 폴더(관찰된 예: `f47f2a8c21c9df4e`), `1.bat`, `LockScreenContentServer.exe`/`dui70.dll` 사이드로딩(DLL은 서명되지 않았고 2104년으로 위조된 컴파일 타임스탬프 보유), HKCU Run 키 및 예약 작업(`LockScreenContentServer_MuODG5yBM`, 약 60분 주기), 숨김+시스템 속성, `client.py` 역방향 터널(`/tunnel`, 인증서 검증 비활성화 `CERT_NONE`, 4종 UA 로테이션, 7바이트 멀티플렉싱 헤더, 8종 메시지 타입, 원격 종료 시 `os._exit()` 호출), 영어/스페인어/독일어 다국어 정찰 스크립트 모두 이번 실행에서 재확인됨. Microsoft Defender 탐지명: `Trojan:Win32/ClickFix.*`, `Trojan:Win32/TermFix.*`, `Trojan:Win32/Posilod.*`, `Trojan:Win64/DLLHijack.DAB!MTB`, `Trojan:Python/Indigo.SA`.
 
 ## 이번 실행 변경사항
 - 신규 인프라: 없음
 - 신규 해시: 없음
 - 승격(seed→검증): 없음 (전량 이전 실행에서 이미 검증 완료)
 - 폐기(sinkhole/takedown): 없음
-- 신규 보고서: 없음
+- 신규 보고서: 없음 (Microsoft 원문 재확인만 수행)
 
 ## 인접 캠페인 (참고)
 - Sophos가 추적하는 활동군 STAC4924("Lorem Ipsum Loader", GOLD VICTOR 클러스터)이 TerminalFix와 전술적으로 연관될 수 있다는 2차 보도 (STAC4924는 2026-03부터 활동, 암호화/랜섬웨어는 관찰되지 않았다고 Sophos 명시) — 직접 페치는 재차 차단되어 미검증 유지
-- SOC Prime이 독일 매체/BSI 권고를 인용해 제기한 "Vice Spider" 연관성 주장 — Berlin/BSI/Rhysida 서사의 연장선, 여전히 미검증 (Microsoft 원문에는 언급 없음)
+- SOC Prime이 독일 매체/BSI 권고를 인용해 제기한 "Vice Spider" 연관성 주장 — 여전히 미검증 (Microsoft 원문에는 언급 없음)
 - Dark Reading이 전하는 명명 회의론(Proofpoint Tommy Madjar: Windows Terminal 기반 ClickFix는 2024년부터 존재)
-- Huntress가 보고한 별개의 ClickFix 스테가노그래피 웨이브 — PNG 픽셀 데이터에 완전한 실행 파일을 숨겨 LummaC2/Rhadamanthys를 전달 (TerminalFix와는 다른 캠페인으로 평가)
+- Huntress가 보고한 별개의 ClickFix 스테가노그래피 웨이브 — PNG 픽셀 데이터에 완전한 실행 파일을 숨겨 LummaC2/Rhadamanthys를 전달 (TerminalFix와는 다른 캠페인으로 평가, 이번 실행에서도 페치 차단으로 미검증)
 - 가짜 Cloudflare Turnstile/CAPTCHA 클릭픽스 생태계 전반의 지속적 활동("CAPTCHAgeddon" 보도 등 — StealC, Sandworm/CERT-UA 등) — TerminalFix와 무관한 인접 활동으로 분류
 
 ## 차단 운영 포맷 (복붙용)
@@ -67,9 +67,9 @@ offlineupdater.com
 ```
 
 ## 출처
-- [TerminalFix campaign deploys a reverse tunnel through multistage intrusion](https://microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion) — 2026-08-28 — fetched (재확인)
+- [TerminalFix campaign deploys a reverse tunnel through multistage intrusion](https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion/) — 2026-08-28 — fetched (재확인)
 - Sophos — "TerminalFix and Lorem Ipsum Loader enable covert tunneling" — 날짜 미상 — blocked (스니펫만 확인)
-- Malwarebytes — "TerminalFix looks like ClickFix, but delivers a very different payload" — 2026-09 — blocked (스니펫만 확인)
+- Malwarebytes — "TerminalFix looks like ClickFix, but delivers a very different payload" — 2026-09 — blocked (DNS 미해결)
 - HivePro — "TerminalFix: Fake Cloudflare Checks Open a Reverse Tunnel" — 날짜 미상 — blocked (스니펫만 확인)
-- Huntress — "ClickFix Gets Creative: Malware Buried in Images" — 날짜 미상 (인접 캠페인) — blocked (스니펫만 확인)
+- Huntress — "ClickFix Gets Creative: Malware Buried in Images" — 날짜 미상 (인접 캠페인) — blocked (DNS 미해결)
 - (seed) Microsoft Threat Intelligence, 2026-08-28; The Hacker News 2차 보도, 2026-08 — seed
