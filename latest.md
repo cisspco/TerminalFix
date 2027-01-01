@@ -1,8 +1,8 @@
-# TerminalFix Snapshot — 2026-12-31 UTC
+# TerminalFix Snapshot — 2027-01-01 UTC
 
 ## 수집 상태
 - 페치 성공: [microsoft.com/security/blog/terminalfix-campaign](https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion/), [cloud.google.com/blog/topics/threat-intelligence](https://cloud.google.com/blog/topics/threat-intelligence)
-- 페치 차단: sophos.com (www.sophos.com/en-us/blog/terminalfix-and-lorem-ipsum-loader-enable-covert-tunneling — DNS 해석 실패, 2026-10-01부터 지속 차단)
+- 페치 차단: www.sophos.com, blog.gridinsoft.com, www.hivepro.com, anavem.com, www.malwarebytes.com (모두 DNS 해석 실패)
 - seed: 전체 항목 / 신규 검증: 0 / 미검증: 0 (신규 미검증 없음; 기존 인접 캠페인 항목은 누적 유지)
 
 ## 캠페인 개요
@@ -51,7 +51,7 @@
 - 신규 보고서: 없음 (Microsoft 원본 재확인만 성공; 그 외 모든 2차 보도는 기존에 이미 기록된 내용 반복)
 
 ## 인접 캠페인 (참고)
-- 기존에 기록된 인접/미검증 항목(DOUBLECUP, Windows-Terminal 경유 Lumma Stealer 변종, Berlin/BSI/Rhysida 미확인 주장, Sophos의 STAC4924/Lorem Ipsum Loader/GOLD VICTOR 귀속, SOC Prime의 Vice Spider 연계 주장, Dark Reading의 "TerminalFix" 명명 회의론)은 이번 실행에서 재검색하지 않았으며 변동 없음. 이번 실행 검색에서는 TerminalFix와 무관한 일반 ClickFix/가짜 CAPTCHA 보도(CSO Online, SecurityWeek, TechRadar, Varonis, Menlo Security, cybersecuritynews.com)와 2025-11 PNG 스테가노그래피 ClickFix(Huntress/Malwarebytes, LummaC2/Rhadamanthys)만 반복적으로 노출됨 — 모두 TerminalFix와 무관한 인접 활동으로 분류.
+- 기존에 기록된 인접/미검증 항목(DOUBLECUP, Windows-Terminal 경유 Lumma Stealer 변종, Berlin/BSI/Rhysida 미확인 주장, Sophos의 STAC4924/Lorem Ipsum Loader/GOLD VICTOR 귀속, SOC Prime의 Vice Spider 연계 주장, Dark Reading의 "TerminalFix" 명명 회의론)은 이번 실행에서 재검색하지 않았으며 변동 없음. 이번 실행 검색에서는 BleepingComputer의 SOCKS5 방식 프록시 설명, Sophos의 STAC4924/Lorem Ipsum Loader 귀속, TerminalFix와 무관한 일반 ClickFix/가짜 CAPTCHA 보도(Okta, Splunk, CSO Online, SentinelOne)와 2025-11 PNG 스테가노그래피 ClickFix(Huntress/Malwarebytes, LummaC2/Rhadamanthys)만 반복적으로 노출됨 — 모두 TerminalFix와 무관한 인접 활동으로 분류.
 
 ## 차단 운영 포맷 (복붙용)
 
@@ -66,3 +66,7 @@ offlineupdater.com
 - [TerminalFix campaign deploys a reverse tunnel through multistage intrusion](https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion/) — 2026-08-28 — fetched (재확인, 변경 없음)
 - [Google Threat Intelligence Blog listing](https://cloud.google.com/blog/topics/threat-intelligence) — fetched (TerminalFix 관련 게시물 없음)
 - [Sophos: TerminalFix and Lorem Ipsum Loader enable covert tunneling](https://www.sophos.com/en-us/blog/terminalfix-and-lorem-ipsum-loader-enable-covert-tunneling) — blocked (DNS 해석 실패)
+- [GridinSoft: TerminalFix Turns Fake CAPTCHA Into a Network Tunnel](https://blog.gridinsoft.com/terminalfix-fake-captcha-reverse-tunnel/) — blocked (DNS 해석 실패)
+- [HivePro: TerminalFix: Fake Cloudflare Checks Open a Reverse Tunnel](https://www.hivepro.com/threat-advisory/terminalfix-fake-cloudflare-checks-open-a-reverse-tunnel) — blocked (DNS 해석 실패)
+- [Anavem: TerminalFix ClickFix fake Cloudflare CAPTCHA reverse tunnel backdoor](https://anavem.com/news/terminalfix-clickfix-fake-cloudflare-captcha-reverse-tunnel-backdoor) — blocked (DNS 해석 실패)
+- [Malwarebytes: TerminalFix looks like ClickFix, but delivers a very different payload](https://www.malwarebytes.com/blog/news/2026/09/terminalfix-looks-like-clickfix-but-delivers-a-very-different-payload) — blocked (DNS 해석 실패)
